@@ -1,34 +1,50 @@
 import { useRef, useEffect } from 'react'
-import { dias, icons, translate } from "../shared/libs";
+import { dias, all_info, translate } from "../shared/libs";
 
 export default function Weather(props: any) {
 
     useEffect(() => {
         const element: any = document.querySelector('.container')
-        element.style.backgroundImage = `url(${props.backgroundImg})`
-
-    }, [])
+        const urlProcesada = new URL(props.backgroundImg, import.meta.url).href;
+    
+        element.style.backgroundImage = `url(${urlProcesada})`;
+        element.style.backgroundColor = `rgba(0, 0, 0, 0.5)`
+    }, [props.backgroundImg])
     const titleRef: any = useRef();
     const scrollStories = (x: any, y: any) => titleRef.current!.scrollBy(x, y)
-    const getIconTime = (condition: any, text:string, time:number) => {
+    const getIconTime = (condition: any, text: string, time: number) => {
         const back = condition.forecast.forecastday[0].astro
         const sunrise = back.sunrise.split(':')[0] * 1
         const sunset = (back.sunset.split(':')[0] * 1) + 12
-
-        if ( time < sunrise || time > (sunset + 1)) {
-            if(text == "Clear") return `${text} night`
-            if(text == "Partly cloudy") return `${text} night`
-            if(text == "Sunny") return `${text} night`
+        if (time < sunrise || time > (sunset + 1)) {
+            if (text == "Clear") return `${text} night`
+            if (text == "Partly cloudy") return `${text} night`
+            if (text == "Partly Cloudy") return `${text} night`
+            if (text == "Sunny") return `${text} night`
+            if (text == "Overcast") return `${text} night`
         }
         return text
 
     }
+
+    let iconCondition = getIconTime(props.weather, props.weather.current.condition.text, props.weather.current.last_updated.split(' ')[1].split(':')[0] * 1);
+
+    // .find() stops as soon as it finds a match (more efficient)
+    const matchedItem = all_info.find(
+        (item: any) => item.day === iconCondition || item.night === iconCondition
+    );
+
+    // Optional chaining prevents the crash if matchedItem is undefined
+    const getIcon = matchedItem?.icon_bootstrap ?? 'default-icon-name';
+
     const current = !props.weather ? null : (
         <div className='current-weather'>
             <div className='current-title' >
-                <span>
-                    {props.weather.location.country}, {props.weather.location.region}, {props.weather.location.name}
-                </span>
+                
+                    {
+                        props.weather.location.tz_id == "Atlantic/Stanley" ? <span>Las Malvinas Argentinas</span> :
+                        <span>{props.weather.location.country}, {props.weather.location.region}, {props.weather.location.name}</span>
+                    }
             </div>
 
             <div className='current-time'>
@@ -40,7 +56,7 @@ export default function Weather(props: any) {
 
             <div className='main-data'>
                 <div className="main-data-icon">
-                    <i className={`bi bi-${icons[getIconTime(props.weather, props.weather.current.condition.text, props.weather.current.last_updated.split(' ')[1].split(':')[0] * 1)]}`}></i>
+                    <i className={`bi bi-${getIcon}`}></i>
                 </div>
                 <div className="main-data-temp">
                     <p>{props.weather.current.temp_c}</p>
@@ -55,7 +71,7 @@ export default function Weather(props: any) {
 
             <div className='detail-data'>
                 <div className="detail-description" >
-                    <p>Ventos</p>
+                    <p>Vientos</p>
                     <p>{props.weather.current.wind_kph}Km/h</p>
                 </div>
                 <div className="detail-description">
@@ -76,7 +92,15 @@ export default function Weather(props: any) {
     const displayHours = !props.hours ? null : props.hours.map((day: any, index: number) => {
         let condition = day.condition.text
         let iconCondition = getIconTime(props.weather, condition, day.time.split(' ')[1].split(':')[0] * 1)
-        let getIcon = icons[iconCondition]
+
+        // .find() stops as soon as it finds a match (more efficient)
+        const matchedItem = all_info.find(
+            (item: any) => item.day === iconCondition || item.night === iconCondition
+        );
+
+        // Optional chaining prevents the crash if matchedItem is undefined
+        const getIcon = matchedItem?.icon_bootstrap ?? 'default-icon-name';
+        // let getIcon = all_info.filter((item:any)=> item.day == iconCondition || item.night == iconCondition)[0].icon_bootstrap
         return (
             <div className="hours-item" key={index} >
                 <div className="hours-day">
@@ -94,6 +118,9 @@ export default function Weather(props: any) {
                         <p>Feels Like</p>
                         <p>{day.feelslike_c}°</p>
                     </div>
+                    <div className="hours-description">
+                        <p>{condition}</p>
+                    </div>
                 </div>
                 <div className="hours-precipitacion" >
                     <i className="bi bi-umbrella"></i>
@@ -106,7 +133,13 @@ export default function Weather(props: any) {
         let condition = day.day.condition.text
         let date = new Date(day.date)
         let dia = date.getUTCDay()
-        let getIcon = icons[condition]
+        // .find() stops as soon as it finds a match (more efficient)
+        const matchedItem = all_info.find(
+            (item: any) => item.day === condition || item.night === condition
+        );
+
+        // Optional chaining prevents the crash if matchedItem is undefined
+        const getIcon = matchedItem?.icon_bootstrap ?? 'default-icon-name';
         return (
             <div className="item" key={index} >
                 <div className="day">
@@ -114,6 +147,9 @@ export default function Weather(props: any) {
                 </div>
                 <div className="icon">
                     <i className={`bi bi-${getIcon}`}></i>
+                </div>
+                <div className="icon">
+                    <p>{condition}</p>
                 </div>
                 <div className="temperatura">
                     <div className="description">

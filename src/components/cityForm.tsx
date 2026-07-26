@@ -1,7 +1,10 @@
-import { Country, State, City } from "country-state-city";
+import { City } from "country-state-city";
+import { Countries, getCountryStates } from '../shared/customData';
+
 import { useState } from "react";
 import Select from "react-select";
 import { background } from '../shared/libs'
+import { getWeatherAPI } from '../services/weatherService'
 
 import Weather from './weather'
 import { Loading } from "./loading";
@@ -37,7 +40,14 @@ type cityOption = {
   label: string;
 } | null;
 
-const optionsCountry = Country.getAllCountries().map((country) => ({
+type Error = {
+  error: {
+    code: number;
+    message: string;
+  };
+} | null;
+
+const optionsCountry = Countries.map((country) => ({
   value: {
     latitude: country.latitude,
     longitude: country.longitude,
@@ -54,7 +64,7 @@ function CityPicker() {
   const [backgroundImg, setBackgroundImg] = useState<any>(null)
   const [hours, setHours] = useState<any>(null)
   const [loading, setLoading] = useState<boolean>(false)
-  const [error, setError] = useState(null)
+  const [error, setError] = useState<Error>(null)
 
   const handleSelectedCountry = (option: any) => {
     setSelectedCountry(option);
@@ -70,40 +80,36 @@ function CityPicker() {
   };
   const calculateWeather = (lat: string, long: string) => {
     setLoading(true);
-    (
-      function () {
-        fetch(`https://api.weatherapi.com/v1/forecast.json?key=9a179446b6644d8ea15170701230604&q=${lat},${long}&days=5&aqi=no&alerts=no`)
-          .then(data => data.json())
-          .then((info: any) => {
-            setWeather(info)
-            let hour = info.current.last_updated.split(' ')[1].split(':')[0] * 1
-            let getArrayResult = info.forecast.forecastday[0].hour.slice(hour)
-            let otherday = info.forecast.forecastday[1].hour.slice(0, (hour))
-            let concatHours = getArrayResult.concat(otherday)
-            setHours(concatHours)
-            const back = info.forecast.forecastday[0].astro
-            const sunrise = back.sunrise.split(':')[0] * 1
-            const sunset = (back.sunset.split(':')[0] * 1) + 12
-            const time = info.current.last_updated.split(' ')[1].split(':')[0] * 1
-
-            if (time > (sunrise + 1) && time < sunset) {
-              setBackgroundImg(`${background['dia'][info.current.condition.text]}`)
-            } else if (time < sunrise || time > (sunset + 1)) {
-              setBackgroundImg(`${background['noche'][info.current.condition.text]}`)
-            } else if (time == sunset || time == (sunset + 1)) {
-              setBackgroundImg(`${background['atardecer'][info.current.condition.text]}`)
-            } else if (time == sunrise  || time == (sunrise + 1)) {
-              setBackgroundImg(`${background['amanecer'][info.current.condition.text]}`)
-            }
-          })
-          .catch(error => {
-            setError(error)
-          })
-          .finally(() => {
-            setLoading(false)
-          })
+    getWeatherAPI(lat, long)
+    .then((info: any) => {
+      setWeather(info)
+      let hour = info.current.last_updated.split(' ')[1].split(':')[0] * 1
+      let getArrayResult = info.forecast.forecastday[0].hour.slice(hour)
+      let otherday = info.forecast.forecastday[1].hour.slice(0, (hour))
+      let concatHours = getArrayResult.concat(otherday)
+      setHours(concatHours)
+      const back = info.forecast.forecastday[0].astro
+      const sunrise = back.sunrise.split(':')[0] * 1
+      const sunset = (back.sunset.split(':')[0] * 1) + 12
+      const time = info.current.last_updated.split(' ')[1].split(':')[0] * 1
+      
+      if (time > (sunrise + 1) && time < sunset) {
+        setBackgroundImg(`../assets/${background['dia'][info.current.condition.text]}`)
+      } else if (time < sunrise || time > (sunset + 1)) {
+        setBackgroundImg(`../assets/${background['noche'][info.current.condition.text]}`)
+      } else if (time == sunset || time == (sunset + 1)) {
+        setBackgroundImg(`../assets/${background['atardecer'][info.current.condition.text]}`)
+      } else if (time == sunrise  || time == (sunrise + 1)) {
+        setBackgroundImg(`../assets/${background['amanecer'][info.current.condition.text]}`)
       }
-    )()
+    })
+    .catch(error => {
+      setError(error)
+      setWeather(null)
+    })
+    .finally(() => {
+      setLoading(false)
+    })
   }
   const clean = () => {
     setWeather(null)
@@ -113,7 +119,19 @@ function CityPicker() {
     return <Loading />
   }
   if (error) {
-    return <h1>{error}</h1>
+
+    return(
+      <div className="error-banner" role="alert">
+        <div className="error-icon">📍</div>
+        <div className="error-content">
+          <h4>Ubicación no encontrada</h4>
+          <p>error</p>
+        </div>
+        <button onClick={() => setError(null)} className="error-close" >
+          ✕
+        </button>
+      </div>
+    )
   }
   if (weather) {
     return (
@@ -152,7 +170,7 @@ function CityPicker() {
                 className="text-black"
                 value={selectedState}
                 onChange={handleSelectedState}
-                options={State.getStatesOfCountry(
+                options={getCountryStates(
                   selectedCountry.value.isoCode
                 )?.map((state) => ({
                   value: {
