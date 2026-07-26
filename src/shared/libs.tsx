@@ -1,4 +1,3 @@
-export const API = "https://api.weatherapi.com/v1/forecast.json?key=9a179446b6644d8ea15170701230604&q= argentina buenos aires&days=10&aqi=no&alerts=no"
 export const posibilidades = ["Patchy rain possible", "Clear", "Partly cloudy", "Cloudy", "Mist", "Overcast", "Sunny", "Light rain shower", "Heavy rain", "Moderate rain", "Fog", "Moderate or heavy rain shower", "Patchy light drizzle", "Light rain shower"]
 export var dias = ['Domingo', 'Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes', 'Sabado'];
 
@@ -57,7 +56,9 @@ export const icons: any = {
   "Patchy rain possible": "cloud-rain",
   "Clear": "brightness-high",
   "Clear night": "moon",
+  "Clear Night": "moon",
   "Partly cloudy": "cloud-sun",
+  "Partly Cloudy": "cloud-sun",
   "Partly cloudy night": "cloud-moon",
   "Cloudy": "clouds",
   "Mist": "cloud-snow",
@@ -111,8 +112,10 @@ export const icons: any = {
 export const background: any = {
   "dia": {
     "Patchy rain possible": "dia-nublado.jpg",
+    "Patchy rain nearby": "dia-nublado.jpg",
     "Clear": "dia-soleado.jpg",
     "Partly cloudy": "dia-parcialmente-nublado.jpg",
+    "Partly Cloudy": "dia-parcialmente-nublado.jpg",
     "Cloudy": "dia-nublado.jpg",
     "Mist": "dia-soleado-niebla.png",
     "Overcast": "dia-nublado.jpg",
@@ -156,14 +159,17 @@ export const background: any = {
     "Light showers of ice pellets": "dia-nieve-helada.jpg",
     "Moderate or heavy showers of ice pellets": "dia-nieve-helada.jpg",
     "Patchy light rain with thunder": "dia-nieve-helada.jpg",
+    "Patchy light rain in area with thunder": "dia-nieve-helada.jpg",
     "Moderate or heavy rain with thunder": "dia-nieve.jpg",
     "Patchy light snow with thunder": "dia-nieve-helada.jpg",
     "Moderate or heavy snow with thunder": "dia-nieve-helada.jpg"
   },
   "noche": {
     "Patchy rain possible": "noche-tormenta.jpg",
+    "Patchy rain nearby": "noche-tormenta.jpg",
     "Clear": "noche-clara.jpg",
     "Partly cloudy": "noche-nublado.jpg",
+    "Partly Cloudy": "noche-nublado.jpg",
     "Cloudy": "noche-nublado.jpg",
     "Mist": "noche-clara-niebla.png",
     "Overcast": "noche-nublado.jpg",
@@ -207,6 +213,7 @@ export const background: any = {
     "Light showers of ice pellets": "noche-lluvia.jpg",
     "Moderate or heavy showers of ice pellets": "noche-lluvia.jpg",
     "Patchy light rain with thunder": "noche-tormenta.jpg",
+    "Patchy light rain in area with thunder": "noche-tormenta.jpg",
     "Moderate or heavy rain with thunder": "noche-tormenta.jpg",
     "Patchy light snow with thunder": "noche-nieve.png",
     "Moderate or heavy snow with thunder": "Nnoche-nieve.png"
@@ -214,8 +221,10 @@ export const background: any = {
 
   "atardecer": {
     "Patchy rain possible": "dia-nublado.jpg",
+    "Patchy rain nearby": "dia-nublado.jpg",
     "Clear": "atardecer-claro.jpg",
     "Partly cloudy": "atardecer-nublado.jpg",
+    "Partly Cloudy": "atardecer-nublado.jpg",
     "Cloudy": "atardecer-nublado.jpg",
     "Mist": "noche-clara-niebla.png",
     "Overcast": "atardecer-nublado.jpg",
@@ -258,6 +267,7 @@ export const background: any = {
     "Light showers of ice pellets": "noche-lluvia.jpg",
     "Moderate or heavy showers of ice pellets": "noche-lluvia.jpg",
     "Patchy light rain with thunder": "noche-tormenta.jpg",
+    "Patchy light rain in area with thunder": "noche-tormenta.jpg",
     "Moderate or heavy rain with thunder": "noche-tormenta.jpg",
     "Patchy light snow with thunder": "noche-nieve.png",
     "Moderate or heavy snow with thunder": "Nnoche-nieve.png"
@@ -265,8 +275,10 @@ export const background: any = {
 
   "amanecer": {
     "Patchy rain possible": "dia-nublado.jpg",
+    "Patchy rain nearby": "dia-nublado.jpg",
     "Clear": "atardecer-claro.jpg",
     "Partly cloudy": "atardecer-nublado.jpg",
+    "Partly Cloudy": "atardecer-nublado.jpg",
     "Cloudy": "atardecer-nublado.jpg",
     "Mist": "dia-soleado-niebla.png",
     "Overcast": "atardecer-nublado.jpg",
@@ -310,8 +322,105 @@ export const background: any = {
     "Light showers of ice pellets": "dia-nieve-helada.jpg",
     "Moderate or heavy showers of ice pellets": "dia-nieve-helada.jpg",
     "Patchy light rain with thunder": "dia-nieve-helada.jpg",
+    "Patchy light rain in area with thunder": "dia-nieve-helada.jpg",
     "Moderate or heavy rain with thunder": "dia-nieve.jpg",
     "Patchy light snow with thunder": "dia-nieve-helada.jpg",
     "Moderate or heavy snow with thunder": "dia-nieve-helada.jpg"
   }
 }
+
+export const all_info:any = [
+{ code: 1000, day: "Sunny", night: "Clear", icon: 113, icon_bootstrap: "brightness-high" },
+{ code: 1003, day: "Partly cloudy", night: "Partly cloudy", icon: 116, icon_bootstrap: "cloud-sun" },
+{ code: 1003, day: "Partly Cloudy", night: "Partly Cloudy", icon: 116, icon_bootstrap: "cloud-sun" },
+{ code: 1003, day: "Partly cloudy night", night: "Partly cloudy night", icon: 116, icon_bootstrap: "cloud-moon" },
+{ code: 1003, day: "Partly Cloudy night", night: "Partly Cloudy night", icon: 116, icon_bootstrap: "cloud-moon" },
+{ code: 1006, day: "Cloudy", night: "Cloudy", icon: 119, icon_bootstrap: "clouds" },
+{ code: 1009, day: "Overcast", night: "Overcast", icon: 122, icon_bootstrap: "clouds" },
+{ code: 1009, day: "Overcast night", night: "Overcast night", icon: 122, icon_bootstrap: "cloud-moon" },
+
+{ code: 1012, day: "Haze", night: "Haze", icon: 125, icon_bootstrap: "cloud-haze" },
+{ code: 1015, day: "Dust haze", night: "Dust haze", icon: 128, icon_bootstrap: "cloud-haze2" },
+{ code: 1018, day: "Blowing dust", night: "Blowing dust", icon: 131, icon_bootstrap: "cloud-haze2" },
+{ code: 1021, day: "Dust storm", night: "Dust storm", icon: 134, icon_bootstrap: "cloud-haze2" },
+{ code: 1024, day: "Sandstorm", night: "Sandstorm", icon: 137, icon_bootstrap: "cloud-haze2" },
+{ code: 1027, day: "Severe sandstorm", night: "Severe sandstorm", icon: 140, icon_bootstrap: "cloud-haze2" },
+
+{ code: 1030, day: "Mist", night: "Mist", icon: 143, icon_bootstrap: "cloud-snow" },
+
+{ code: 1033, day: "Smoke", night: "Smoke", icon: 146, icon_bootstrap: "cloud-fog2" },
+{ code: 1036, day: "Smoky haze", night: "Smoky haze", icon: 149, icon_bootstrap: "cloud-haze" },
+{ code: 1039, day: "Smog", night: "Smog", icon: 152, icon_bootstrap: "cloud-fog2" },
+{ code: 1042, day: "Severe smog", night: "Severe smog", icon: 155, icon_bootstrap: "cloud-fog2" },
+{ code: 1045, day: "Saharan dust", night: "Saharan dust", icon: 158, icon_bootstrap: "cloud-haze" },
+{ code: 1048, day: "Dust", night: "Dust", icon: 161, icon_bootstrap: "cloud-haze" },
+
+{ code: 1063, day: "Patchy rain nearby", night: "Patchy rain nearby", icon: 176, icon_bootstrap: "cloud-drizzle" },
+{ code: 1063, day: "Patchy rain nearby night", night: "Patchy rain nearby night", icon: 176, icon_bootstrap: "cloud-drizzle" },
+{ code: 1063, day: "Patchy rain possible", night: "Patchy rain possible night", icon: 176, icon_bootstrap: "cloud-drizzle" },
+
+{ code: 1063, day: "Patchy rain possible", night: "Patchy rain possible", icon: 176, icon_bootstrap: "cloud-rain" },
+{ code: 1066, day: "Patchy snow possible", night: "Patchy snow possible", icon: 179, icon_bootstrap: "cloud-snow" },
+{ code: 1069, day: "Patchy sleet possible", night: "Patchy sleet possible", icon: 182, icon_bootstrap: "cloud-sleet" },
+{ code: 1072, day: "Patchy freezing drizzle possible", night: "Patchy freezing drizzle possible", icon: 185, icon_bootstrap: "cloud-drizzle" },
+{ code: 1087, day: "Thundery outbreaks", night: "Thundery outbreaks possible", icon: 200, icon_bootstrap: "cloud-lightning" },
+{ code: 1087, day: "Thundery outbreaks in nearby", night: "Thundery outbreaks in nearby", icon: 200, icon_bootstrap: "cloud-lightning" },
+
+{ code: 1087, day: "Thundery outbreaks possible", night: "Thundery outbreaks possible", icon: 200, icon_bootstrap: "cloud-lightning" },
+
+{ code: 1114, day: "Blowing snow", night: "Blowing snow", icon: 227, icon_bootstrap: "wind" },
+{ code: 1117, day: "Blizzard", night: "Blizzard", icon: 230, icon_bootstrap: "cloud-snow" },
+{ code: 1135, day: "Fog", night: "Fog", icon: 248, icon_bootstrap: "cloud-snow" },
+{ code: 1147, day: "Freezing fog", night: "Freezing fog", icon: 260, icon_bootstrap: "cloud-snow" },
+
+{ code: 1150, day: "Patchy light drizzle", night: "Patchy light drizzle", icon: 263, icon_bootstrap: "cloud-drizzle" },
+{ code: 1153, day: "Light drizzle", night: "Light drizzle", icon: 266, icon_bootstrap: "cloud-drizzle" },
+{ code: 1168, day: "Freezing drizzle", night: "Freezing drizzle", icon: 281, icon_bootstrap: "cloud-drizzle" },
+{ code: 1171, day: "Heavy freezing drizzle", night: "Heavy freezing drizzle", icon: 284, icon_bootstrap: "cloud-drizzle" },
+
+{ code: 1180, day: "Patchy light rain", night: "Patchy light rain", icon: 293, icon_bootstrap: "cloud-drizzle" },
+{ code: 1183, day: "Light rain", night: "Light rain", icon: 296, icon_bootstrap: "cloud-drizzle" },
+{ code: 1186, day: "Moderate rain at times", night: "Moderate rain at times", icon: 299, icon_bootstrap: "cloud-drizzle" },
+{ code: 1189, day: "Moderate rain", night: "Moderate rain", icon: 302, icon_bootstrap: "cloud-rain" },
+{ code: 1192, day: "Heavy rain at times", night: "Heavy rain at times", icon: 305, icon_bootstrap: "cloud-rain-heavy" },
+{ code: 1195, day: "Heavy rain", night: "Heavy rain", icon: 308, icon_bootstrap: "cloud-rain-heavy" },
+
+{ code: 1198, day: "Light freezing rain", night: "Light freezing rain", icon: 311, icon_bootstrap: "cloud-drizzle" },
+{ code: 1201, day: "Moderate or heavy freezing rain", night: "Moderate or heavy freezing rain", icon: 314, icon_bootstrap: "cloud-rain-heavy" },
+{ code: 1204, day: "Light sleet", night: "Light sleet", icon: 317, icon_bootstrap: "cloud-sleet" },
+{ code: 1207, day: "Moderate or heavy sleet", night: "Moderate or heavy sleet", icon: 320, icon_bootstrap: "cloud-sleet" },
+
+{ code: 1210, day: "Patchy light snow", night: "Patchy light snow", icon: 323, icon_bootstrap: "snow" },
+{ code: 1213, day: "Light snow", night: "Light snow", icon: 326, icon_bootstrap: "snow" },
+{ code: 1216, day: "Patchy moderate snow", night: "Patchy moderate snow", icon: 329, icon_bootstrap: "snow" },
+{ code: 1219, day: "Moderate snow", night: "Moderate snow", icon: 332, icon_bootstrap: "cloud-snow" },
+{ code: 1222, day: "Patchy heavy snow", night: "Patchy heavy snow", icon: 335, icon_bootstrap: "snow" },
+{ code: 1225, day: "Heavy snow", night: "Heavy snow", icon: 338, icon_bootstrap: "snow" },
+
+{ code: 1237, day: "Ice pellets", night: "Ice pellets", icon: 350, icon_bootstrap: "snow3" },
+
+{ code: 1240, day: "Light rain shower", night: "Light rain shower", icon: 353, icon_bootstrap: "cloud-rain" },
+{ code: 1243, day: "Moderate or heavy rain shower", night: "Moderate or heavy rain shower", icon: 356, icon_bootstrap: "cloud-rain" },
+{ code: 1246, day: "Torrential rain shower", night: "Torrential rain shower", icon: 359, icon_bootstrap: "cloud-lightning-rain" },
+
+{ code: 1249, day: "Light sleet showers", night: "Light sleet showers", icon: 362, icon_bootstrap: "cloud-sleet" },
+{ code: 1252, day: "Moderate or heavy sleet showers", night: "Moderate or heavy sleet showers", icon: 365, icon_bootstrap: "cloud-sleet" },
+{ code: 1255, day: "Light snow showers", night: "Light snow showers", icon: 368, icon_bootstrap: "cloud-snow" },
+{ code: 1258, day: "Moderate or heavy snow showers", night: "Moderate or heavy snow showers", icon: "cloud-rain-heavy" },
+
+{ code: 1261, day: "Light showers of ice pellets", night: "Light showers of ice pellets", icon: 374, icon_bootstrap: "cloud-snow" },
+{ code: 1264, day: "Moderate or heavy showers of ice pellets", night: "Moderate or heavy showers of ice pellets", icon: 377, icon_bootstrap: "cloud-snow" },
+
+{ code: 1273, day: "Patchy light rain with thunder", night: "Patchy light rain with thunder", icon: 386, icon_bootstrap: "cloud-lightning-rain" },
+{ code: 1273, day: "Patchy light rain in area with thunder", night: "Patchy light rain in area with thunder night", icon: 386, icon_bootstrap: "cloud-lightning-rain" },
+{ code: 1276, day: "Moderate or heavy rain with thunder", night: "Moderate or heavy rain with thunder", icon: 389, icon_bootstrap: "cloud-lightning-rain" },
+{ code: 1279, day: "Patchy light snow with thunder", night: "Patchy light snow with thunder", icon: 392, icon_bootstrap: "snow2" },
+{ code: 1282, day: "Moderate or heavy snow with thunder", night: "Moderate or heavy snow with thunder", icon: 395, icon_bootstrap: "snow2" },
+{ code: 1282, day: "Clear night", night: "Clear night", icon: 395, icon_bootstrap: "moon" },
+{ code: 1282, day: "Clear Night", night: "Clear Night", icon: 395, icon_bootstrap: "moon" },
+{ code: 1282, day: "Partly cloudy night", night: "Partly cloudy night", icon: 395, icon_bootstrap: "cloud-moon" },
+{ code: 1282, day: "Partly Cloudy Night", night: "Partly Cloudy Night", icon: 395, icon_bootstrap: "cloud-moon" },
+{ code: 1282, day: "Sunny night", night: "Sunny night", icon: 395, icon_bootstrap: "moon" },
+{ code: 1282, day: "Sunny Night", night: "Sunny Night", icon: 395, icon_bootstrap: "moon" },
+]
+
