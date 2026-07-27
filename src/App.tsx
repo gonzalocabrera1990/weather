@@ -1,6 +1,6 @@
 import CityPicker from './components/cityForm'
 import Index from './components/index'
-import './App.css'
+// import './App.css'
 import {
   createBrowserRouter,
   RouterProvider,
@@ -21,7 +21,7 @@ function App() {
 
   return (
     <>
-    <RouterProvider router={router} />
+      <RouterProvider router={router} />
     </>
   )
 }

@@ -6,7 +6,7 @@ export default function Weather(props: any) {
     useEffect(() => {
         const element: any = document.querySelector('.container')
         const urlProcesada = new URL(props.backgroundImg, import.meta.url).href;
-    
+
         element.style.backgroundImage = `url(${urlProcesada})`;
         element.style.backgroundColor = `rgba(0, 0, 0, 0.5)`
     }, [props.backgroundImg])
@@ -38,53 +38,58 @@ export default function Weather(props: any) {
     const getIcon = matchedItem?.icon_bootstrap ?? 'default-icon-name';
 
     const current = !props.weather ? null : (
-        <div className='current-weather'>
-            <div className='current-title' >
-                
+        <div className='current-weather-container'>
+            <div className='current-weather'>
+                <div className='current-title' >
+
                     {
                         props.weather.location.tz_id == "Atlantic/Stanley" ? <span>Las Malvinas Argentinas</span> :
-                        <span>{props.weather.location.country}, {props.weather.location.region}, {props.weather.location.name}</span>
+                            <span>{props.weather.location.country}, {props.weather.location.region}, {props.weather.location.name}</span>
                     }
-            </div>
+                    <div className="save-mark" onClick={() => props.calculateWeather(props.weather.location.lat, props.weather.location.lon)}>
+                        <span className="bi bi-bookmarks-fill"></span>
+                    </div>
+                </div>
 
-            <div className='current-time'>
-                <span>
-                    <p>Hora actual</p>
-                    <p>{props.weather.location.localtime.split(' ')[1]}</p>
-                </span>
-            </div>
+                <div className='current-time'>
+                    <span>
+                        <p>Hora actual</p>
+                        <p>{props.weather.location.localtime.split(' ')[1]}</p>
+                    </span>
+                </div>
 
-            <div className='main-data'>
-                <div className="main-data-icon">
-                    <i className={`bi bi-${getIcon}`}></i>
+                <div className='main-data'>
+                    <div className="main-data-icon">
+                        <i className={`bi bi-${getIcon}`}></i>
+                    </div>
+                    <div className="main-data-temp">
+                        <p>{props.weather.current.temp_c}</p>
+                        <p>C°</p>
+                    </div>
+                    <div className="main-data-feel">
+                        <p>{translate[props.weather.current.condition.text]}</p>
+                        <p>Sensacion termica</p>
+                        <p>{props.weather.current.feelslike_c}°</p>
+                    </div>
                 </div>
-                <div className="main-data-temp">
-                    <p>{props.weather.current.temp_c}</p>
-                    <p>C°</p>
-                </div>
-                <div className="main-data-feel">
-                    <p>{translate[props.weather.current.condition.text]}</p>
-                    <p>Sensacion termica</p>
-                    <p>{props.weather.current.feelslike_c}°</p>
-                </div>
-            </div>
 
-            <div className='detail-data'>
-                <div className="detail-description" >
-                    <p>Vientos</p>
-                    <p>{props.weather.current.wind_kph}Km/h</p>
-                </div>
-                <div className="detail-description">
-                    <p>Humedad</p>
-                    <p>{props.weather.current.humidity}</p>
-                </div>
-                <div className="detail-description">
-                    <p>Visibilidad</p>
-                    <p>{props.weather.current.vis_km} Km</p>
-                </div>
-                <div className="detail-description">
-                    <p>Presión</p>
-                    <p>{props.weather.current.pressure_mb} Mbar</p>
+                <div className='detail-data'>
+                    <div className="detail-description" >
+                        <p>Vientos</p>
+                        <p>{props.weather.current.wind_kph}Km/h</p>
+                    </div>
+                    <div className="detail-description">
+                        <p>Humedad</p>
+                        <p>{props.weather.current.humidity}</p>
+                    </div>
+                    <div className="detail-description">
+                        <p>Visibilidad</p>
+                        <p>{props.weather.current.vis_km} Km</p>
+                    </div>
+                    <div className="detail-description">
+                        <p>Presión</p>
+                        <p>{props.weather.current.pressure_mb} Mbar</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -148,7 +153,7 @@ export default function Weather(props: any) {
                 <div className="icon">
                     <i className={`bi bi-${getIcon}`}></i>
                 </div>
-                <div className="icon">
+                <div className="icon condition">
                     <p>{condition}</p>
                 </div>
                 <div className="temperatura">
@@ -178,10 +183,12 @@ export default function Weather(props: any) {
             </div>
             {current}
             <div className="hours">
-                <div className="hours-container" ref={titleRef}>
-                    {displayHours}
-                    <div className="cursor " onClick={() => scrollStories(-300, 0)}>
+                <div className="hours-wrapper">
+                    <div className="cursor" onClick={() => scrollStories(-300, 0)}>
                         <span className="bi bi-caret-left-fill arrow-component-story arrow-component-story-left"></span>
+                    </div>
+                    <div className="hours-container" ref={titleRef}>
+                        {displayHours}
                     </div>
                     <div className="cursor" onClick={() => scrollStories(300, 0)}>
                         <span className="bi bi-caret-right-fill arrow-component-story arrow-component-story-right"></span>
