@@ -81,35 +81,35 @@ function CityPicker() {
   const calculateWeather = (lat: string, long: string) => {
     setLoading(true);
     getWeatherAPI(lat, long)
-    .then((info: any) => {
-      setWeather(info)
-      let hour = info.current.last_updated.split(' ')[1].split(':')[0] * 1
-      let getArrayResult = info.forecast.forecastday[0].hour.slice(hour)
-      let otherday = info.forecast.forecastday[1].hour.slice(0, (hour))
-      let concatHours = getArrayResult.concat(otherday)
-      setHours(concatHours)
-      const back = info.forecast.forecastday[0].astro
-      const sunrise = back.sunrise.split(':')[0] * 1
-      const sunset = (back.sunset.split(':')[0] * 1) + 12
-      const time = info.current.last_updated.split(' ')[1].split(':')[0] * 1
-      
-      if (time > (sunrise + 1) && time < sunset) {
-        setBackgroundImg(`../assets/${background['dia'][info.current.condition.text]}`)
-      } else if (time < sunrise || time > (sunset + 1)) {
-        setBackgroundImg(`../assets/${background['noche'][info.current.condition.text]}`)
-      } else if (time == sunset || time == (sunset + 1)) {
-        setBackgroundImg(`../assets/${background['atardecer'][info.current.condition.text]}`)
-      } else if (time == sunrise  || time == (sunrise + 1)) {
-        setBackgroundImg(`../assets/${background['amanecer'][info.current.condition.text]}`)
-      }
-    })
-    .catch(error => {
-      setError(error)
-      setWeather(null)
-    })
-    .finally(() => {
-      setLoading(false)
-    })
+      .then((info: any) => {
+        setWeather(info)
+        let hour = info.current.last_updated.split(' ')[1].split(':')[0] * 1
+        let getArrayResult = info.forecast.forecastday[0].hour.slice(hour)
+        let otherday = info.forecast.forecastday[1].hour.slice(0, (hour))
+        let concatHours = getArrayResult.concat(otherday)
+        setHours(concatHours)
+        const back = info.forecast.forecastday[0].astro
+        const sunrise = back.sunrise.split(':')[0] * 1
+        const sunset = (back.sunset.split(':')[0] * 1) + 12
+        const time = info.current.last_updated.split(' ')[1].split(':')[0] * 1
+
+        if (time > (sunrise + 1) && time < sunset) {
+          setBackgroundImg(`../assets/${background['dia'][info.current.condition.text]}`)
+        } else if (time < sunrise || time > (sunset + 1)) {
+          setBackgroundImg(`../assets/${background['noche'][info.current.condition.text]}`)
+        } else if (time == sunset || time == (sunset + 1)) {
+          setBackgroundImg(`../assets/${background['atardecer'][info.current.condition.text]}`)
+        } else if (time == sunrise || time == (sunrise + 1)) {
+          setBackgroundImg(`../assets/${background['amanecer'][info.current.condition.text]}`)
+        }
+      })
+      .catch(error => {
+        setError(error)
+        setWeather(null)
+      })
+      .finally(() => {
+        setLoading(false)
+      })
   }
   const clean = () => {
     setWeather(null)
@@ -120,7 +120,7 @@ function CityPicker() {
   }
   if (error) {
 
-    return(
+    return (
       <div className="error-banner" role="alert">
         <div className="error-icon">📍</div>
         <div className="error-content">
@@ -142,7 +142,7 @@ function CityPicker() {
       <div className="selected-form">
         <span className="selected-title" >Elegi el lugar o la zona que quieres saber el pronostico del tiempo.</span>
         <div className="selected-item selected-country">
-          <div className="">
+          <div className="forms-title">
             <label htmlFor="country">Country</label>
           </div>
           <Select
@@ -150,26 +150,31 @@ function CityPicker() {
             value={selectedCountry}
             onChange={handleSelectedCountry}
             options={optionsCountry}
+            maxMenuHeight={250}
           />
+
+          {
+            selectedCountry && (
+              <div className="item-info" >
+                <span>{selectedCountry?.label} </span>
+                <button onClick={() => calculateWeather(selectedCountry.value.latitude, selectedCountry.value.longitude)}>Weather</button>
+              </div>
+            )
+          }
         </div>
+
         {
-          selectedCountry && (
-            <div className="item-info" >
-              <span>{selectedCountry?.label} </span>
-              <button onClick={() => calculateWeather(selectedCountry.value.latitude, selectedCountry.value.longitude)}>Weather</button>
-            </div>
-          )
-        }
-        {
-          selectedCountry && (
-            <div className="selected-item selected-state">
-              <div className="">
+          selectedCountry &&
+          <div className="selected-item selected-state">
+            <div className="">
+              <div className="forms-title">
                 <label htmlFor="country">State</label>
               </div>
               <Select
                 className="text-black"
                 value={selectedState}
                 onChange={handleSelectedState}
+                maxMenuHeight={180}
                 options={getCountryStates(
                   selectedCountry.value.isoCode
                 )?.map((state) => ({
@@ -183,46 +188,52 @@ function CityPicker() {
                   label: state.name,
                 }))}
               />
+              {
+                selectedState && (
+                  <div className="item-info" >
+                    <span>{selectedCountry?.label}, {selectedState?.label}</span>
+                    <button onClick={() => calculateWeather(selectedState.value.latitude, selectedState.value.longitude)}>Weather</button>
+                  </div>
+                )
+              }
             </div>
-          )}
-        {
-          selectedState && (
-            <div className="item-info" >
-              <span>{selectedCountry?.label}, {selectedState?.label}</span>
-              <button onClick={() => calculateWeather(selectedState.value.latitude, selectedState.value.longitude)}>Weather</button>
-            </div>
-          )
-        }
-        {selectedState && (
-          <div className="selected-item selected-city">
-            <div className="">
-              <label htmlFor="country">City</label>
-            </div>
-            <Select
-              className="text-black"
-              value={selectedCity}
-              onChange={handleSelectedCity}
-              options={City.getCitiesOfState(selectedCountry?.value.isoCode!, selectedState!.value.stateCode)?.map((city) => ({
-                value: {
-                  latitude: city.latitude!,
-                  longitude: city.longitude!,
-                  countryCode: city.countryCode,
-                  name: city.name,
-                  stateCode: city.stateCode
-                },
-                label: city.name,
-              }))}
-            />
           </div>
-        )}
-          {
-            selectedCity && (
-              <div className="item-info">
-                <span>{selectedCountry?.label}, {selectedState?.label}, {selectedCity?.label}</span>
-                <button onClick={() => calculateWeather(selectedCity.value.latitude, selectedCity.value.longitude)}>Weather</button>
+        }
+        {selectedState &&
+          <div className="selected-item selected-city">
+            <div >
+              <div className="forms-title">
+                <label htmlFor="country">City</label>
               </div>
-            )
-          }
+              <Select
+                className="text-black"
+                value={selectedCity}
+                onChange={handleSelectedCity}
+                maxMenuHeight={250}
+                menuPlacement="top"
+                options={City.getCitiesOfState(selectedCountry?.value.isoCode!, selectedState!.value.stateCode)?.map((city) => ({
+                  value: {
+                    latitude: city.latitude!,
+                    longitude: city.longitude!,
+                    countryCode: city.countryCode,
+                    name: city.name,
+                    stateCode: city.stateCode
+                  },
+                  label: city.name,
+                }))}
+              />
+            </div>
+            {
+              selectedCity && (
+                <div className="item-info">
+                  <span>{selectedCountry?.label}, {selectedState?.label}, {selectedCity?.label}</span>
+                  <button onClick={() => calculateWeather(selectedCity.value.latitude, selectedCity.value.longitude)}>Weather</button>
+                </div>
+              )
+            }
+          </div>
+        }
+
       </div>
     );
   }

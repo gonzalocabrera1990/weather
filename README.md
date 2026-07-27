@@ -6,8 +6,10 @@ Aplicación web interactiva para la consulta en tiempo real del pronóstico mete
 
 ## 🚀 Demo & Capturas
 
-![alt text](<public/img/for_img_readme.png>)
-![alt text](<public/img/item_img_readme.png>)
+![alt text](<public/img/cover_img_readme.png>)
+![alt text](<public/img/form1_img_readme.png>)
+![alt text](<public/img/form2_img_readme.png>)
+![alt text](<public/img/content_img_readme.png>)
 
 - **Live Demo:** [Enlace a tu aplicación en producción]
 
@@ -43,7 +45,53 @@ src/
 ├── components/      # Componentes reutilizables (Formulario, Tarjeta de Clima, Selector, etc.)
 ├── hooks/           # Custom Hooks para la lógica de negocio y llamadas a API
 ├── services/        # Configuración de clientes HTTP y llamadas a APIs externas
-├── types/           # Definiciones e interfaces de TypeScript
-├── utils/           # Helper functions y diccionarios (ej. mapeo de iconos/códigos de clima)
+├── shared/          # Helper y diccionarios (ej. mapeo de iconos/códigos de clima)
 ├── App.tsx          # Componente principal
 └── main.tsx         # Punto de entrada de React
+
+
+
+---
+
+# ⚙️ Instalación
+
+## Requisitos
+
+- Node.js **v18.20.8**
+- npm
+
+## Instalar dependencias
+
+```bash
+npm install
+```
+
+## Variables de entorno
+
+Crea un archivo `.env.local` en la raíz del proyecto:
+
+```env
+VITE_API_URL=https://api.weatherapi.com/v1
+VITE_WEATHER_API_KEY=tu_clave_de_api_aqui
+```
+
+### Variables
+
+| `VITE_API_URL`            | URL base de WeatherAPI.           |
+| `VITE_WEATHER_API_KEY`    | API Key obtenida desde WeatherAPI.|
+
+## Obtener la API Key de WeatherAPI
+
+1. Ingresa a https://www.weatherapi.com/
+2. Crea una cuenta gratuita e inicia sesión.
+3. Accede al Dashboard.
+4. Copia tu **API Key**.
+5. Pégala en `.env.local` como valor de `VITE_WEATHER_API_KEY`.
+
+## Ejecutar el proyecto
+
+```bash
+npm run dev
+```
+
+Abrir `http://localhost:5173`.
