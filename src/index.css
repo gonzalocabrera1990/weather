@@ -301,6 +301,10 @@ h1 {
   margin: 0 0.5rem;
 }
 
+.current-title .save-mark.marked {
+  color: #611313;
+}
+
 .current-title .save-mark:hover {
   color: var(--accent-purple);
 }
@@ -981,7 +985,7 @@ h1 {
   display: flex;
   justify-content: center;
   align-items: center;
-  animation: float 6s ease-in-out infinite;
+  animation: float 9s ease-in-out infinite;
 }
 
 .hero-illustration,
@@ -1007,58 +1011,115 @@ h1 {
   }
 
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-28px);
   }
 }
 
 /* ==========================================
    ERROR BANNER
    ========================================== */
+.error-banner-comtainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 90vh;
+}
+
+
 .error-banner {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  background: var(--error-bg);
-  border: 1px solid var(--error-border);
-  backdrop-filter: var(--backdrop-blur);
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius-md);
-  color: var(--error-text);
-  margin: 1rem 0;
-  animation: fadeIn 0.3s ease-out;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    max-width: 680px;
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    margin: 2rem auto;
+    background: var(--glass-bg);
+    backdrop-filter: var(--backdrop-blur);
+    border: 1px solid var(--error-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-lg);
 }
 
-.error-icon {
-  font-size: 1.5rem;
+.error-banner__icon {
+    width: 64px;
+    height: 64px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--error-bg);
+    color: var(--error-text);
+
+    font-size: 1.8rem;
 }
 
-.error-content h4 {
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin-bottom: 0.2rem;
+.error-banner__body {
+    flex: 1;
 }
 
-.error-content p {
-  font-size: 0.875rem;
-  line-height: 1.4;
+.error-banner__badge {
+    display: inline-block;
+
+    margin-bottom: .45rem;
+    padding: .25rem .65rem;
+
+    border-radius: var(--radius-full);
+
+    background: var(--error-bg);
+    color: var(--error-text);
+
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
 }
 
-.error-close {
-  margin-left: auto;
-  background: transparent;
-  border: none;
-  font-size: 1rem;
-  color: var(--error-text);
-  cursor: pointer;
-  padding: 0.25rem 0.5rem;
-  border-radius: var(--radius-sm);
-  box-shadow: none;
+.error-banner__body h3 {
+    margin: 0 0 .35rem;
+
+    color: var(--text-primary);
+    font-size: 1.15rem;
+    font-weight: 700;
 }
 
-.error-close:hover {
-  background: rgba(239, 68, 68, 0.2);
-  transform: none;
-  box-shadow: none;
+.error-banner__body p {
+    margin: 0;
+
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.error-banner__close {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--text-muted);
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.error-banner__close:hover {
+    background: rgba(239, 68, 68, .12);
+    color: var(--error-text);
+
+    transform: rotate(90deg);
 }
 
 @keyframes fadeIn {

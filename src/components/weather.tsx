@@ -46,9 +46,24 @@ export default function Weather(props: any) {
                         props.weather.location.tz_id == "Atlantic/Stanley" ? <span>Las Malvinas Argentinas</span> :
                             <span>{props.weather.location.country}, {props.weather.location.region}, {props.weather.location.name}</span>
                     }
-                    <div className="save-mark" onClick={() => props.calculateWeather(props.weather.location.lat, props.weather.location.lon)}>
-                        <span className="bi bi-bookmarks-fill"></span>
-                    </div>
+                    {
+                        props.value
+                        ?
+                        <div className="save-mark marked"
+                        onClick={() => props.remove()}
+                        title="Eliminar ubicación guardada"
+                        >
+                            <span className="bi bi-bookmark-x-fill"></span>
+                        </div>
+                        :
+                        <div className="save-mark"
+                        onClick={() => props.save({lat: props.weather.location.lat, lon: props.weather.location.lon } )}
+                        title="Guardar ubicación"
+                        >
+                            <span className="bi bi-bookmarks-fill"></span>
+                        </div>
+                  
+                    }
                 </div>
 
                 <div className='current-time'>
