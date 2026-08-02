@@ -1,10 +1,12 @@
 import { City } from "country-state-city";
 import { Countries, getCountryStates } from '../shared/customData';
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Select from "react-select";
 import { background } from '../shared/libs'
 import { getWeatherAPI } from '../services/weatherService'
+import { useLocalStorage, SearchForm } from "../hooks/useLocalStorage";
+
 
 import Weather from './weather'
 import { Loading } from "./loading";
@@ -63,8 +65,19 @@ function CityPicker() {
   const [weather, setWeather] = useState<any>(null)
   const [backgroundImg, setBackgroundImg] = useState<any>(null)
   const [hours, setHours] = useState<any>(null)
-  const [loading, setLoading] = useState<boolean>(false)
+  const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<Error>(null)
+  const { value, save, remove } = useLocalStorage<SearchForm>("weather-search");
+
+  useEffect(()=>{
+    setLoading(true)
+    let storage_info = value
+    if(storage_info){
+      calculateWeather(storage_info.lat, storage_info.lon)
+      return
+    }
+    setLoading(false)
+  }, [])
 
   const handleSelectedCountry = (option: any) => {
     setSelectedCountry(option);
@@ -112,30 +125,43 @@ function CityPicker() {
       })
   }
   const clean = () => {
+    remove()
     setWeather(null)
     setHours(null)
   }
   if (loading) {
     return <Loading />
   }
-  if (error) {
-
-    return (
-      <div className="error-banner" role="alert">
-        <div className="error-icon">📍</div>
-        <div className="error-content">
-          <h4>Ubicación no encontrada</h4>
-          <p>error</p>
-        </div>
-        <button onClick={() => setError(null)} className="error-close" >
-          ✕
-        </button>
+if (error) {
+  return (
+    <div className="error-banner-comtainer">
+    <div className="error-banner" role="alert">
+      <div className="error-banner__icon">
+        <span className="bi bi-geo-alt-fill"></span>
       </div>
-    )
-  }
+
+      <div className="error-banner__body">
+        <span className="error-banner__badge">Error</span>
+
+        <h3>No pudimos encontrar la ubicación</h3>
+
+        <p>La ubicación ingresada no existe o no fue encontrada. </p>
+      </div>
+
+      <button
+        className="error-banner__close"
+        onClick={() => setError(null)}
+        aria-label="Cerrar mensaje"
+      >
+        <span className="bi bi-x-lg"></span>
+      </button>
+    </div>
+    </div>
+  );
+}
   if (weather) {
     return (
-      <Weather weather={weather} hours={hours} clean={clean} calculateWeather={calculateWeather} backgroundImg={backgroundImg} />
+      <Weather weather={weather} hours={hours} clean={clean} calculateWeather={calculateWeather} backgroundImg={backgroundImg} save={save} value={value} remove={remove} />
     )
   } else {
     return (
