@@ -130,7 +130,7 @@ export default function Weather(props: any) {
                         <p>Feels Like</p>
                         <p>{day.feelslike_c}°</p>
                     </div>
-                    <div className="hours-description">
+                    <div className="hours-description hours-condition">
                         <p>{condition}</p>
                     </div>
                 </div>
