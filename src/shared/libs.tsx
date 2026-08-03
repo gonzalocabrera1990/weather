@@ -152,7 +152,7 @@ export const background: any = {
     "Patchy light snow": "dia-nieve.jpg",
     "Moderate snow": "dia-nieve.jpg",
     "Ice pellets": "dia-nieve-helada.jpg",
-    "Torrential rain shower": "Lluvia torrencial",
+    "Torrential rain shower": "dia-lluviozo.jpg",
     "Light sleet showers": "dia-lluviozo.jpg",
     "Moderate or heavy sleet showers": "dia-lluviozo.jpg",
     "Light snow showers": "dia-nieve.jpg",
@@ -216,7 +216,7 @@ export const background: any = {
     "Patchy light rain in area with thunder": "noche-tormenta.jpg",
     "Moderate or heavy rain with thunder": "noche-tormenta.jpg",
     "Patchy light snow with thunder": "noche-nieve.png",
-    "Moderate or heavy snow with thunder": "Nnoche-nieve.png"
+    "Moderate or heavy snow with thunder": "noche-nieve.png"
   },
 
   "atardecer": {
@@ -226,19 +226,19 @@ export const background: any = {
     "Partly cloudy": "atardecer-nublado.jpg",
     "Partly Cloudy": "atardecer-nublado.jpg",
     "Cloudy": "atardecer-nublado.jpg",
-    "Mist": "noche-clara-niebla.png",
+    "Mist": "atardecer-claro-niebla.png",
     "Overcast": "atardecer-nublado.jpg",
     "Sunny": "atardecer-claro.jpg",
     "Light rain shower": "noche-lluvia.jpg",
     "Heavy rain": "noche-lluvia.jpg",
     "Moderate rain": "noche-lluvia.jpg",
-    "Fog": "noche-clara-niebla.png",
+    "Fog": "atardecer-claro-niebla.png",
     "Moderate or heavy rain shower": "noche-lluvia.jpg",
     "Patchy light drizzle": "noche-lluvia.jpg",
     "Heavy snow": "noche-nieve.png",
     "Patchy heavy snow": "noche-nieve.png",
     "Light sleet": "noche-lluvia.jpg",
-    "Freezing fog": "noche-clara-niebla.png",
+    "Freezing fog": "atardecer-claro-niebla.png",
     "Light snow": "noche-nieve.png",
     "Patchy moderate snow": "noche-nieve.png",
     "Moderate or heavy snow showers": "noche-nieve.png",
@@ -270,7 +270,7 @@ export const background: any = {
     "Patchy light rain in area with thunder": "noche-tormenta.jpg",
     "Moderate or heavy rain with thunder": "noche-tormenta.jpg",
     "Patchy light snow with thunder": "noche-nieve.png",
-    "Moderate or heavy snow with thunder": "Nnoche-nieve.png"
+    "Moderate or heavy snow with thunder": "noche-nieve.png"
   },
 
   "amanecer": {
@@ -315,7 +315,7 @@ export const background: any = {
     "Patchy light snow": "dia-nieve.jpg",
     "Moderate snow": "dia-nieve.jpg",
     "Ice pellets": "dia-nieve-helada.jpg",
-    "Torrential rain shower": "Lluvia torrencial",
+    "Torrential rain shower": "dia-lluviozo.jpg",
     "Light sleet showers": "dia-lluviozo.jpg",
     "Moderate or heavy sleet showers": "dia-lluviozo.jpg",
     "Light snow showers": "dia-nieve.jpg",
@@ -327,6 +327,25 @@ export const background: any = {
     "Patchy light snow with thunder": "dia-nieve-helada.jpg",
     "Moderate or heavy snow with thunder": "dia-nieve-helada.jpg"
   }
+}
+
+const imageModules: Record<string, string> = import.meta.glob('../assets/*.{jpg,png,jpeg,svg}', {
+  eager: true,
+  import: 'default',
+});
+
+export function getBackgroundImageUrl(timePeriod: string, conditionText: string): string {
+  const periodMap = background[timePeriod] || background['dia'];
+  const filename = periodMap?.[conditionText] || (timePeriod === 'noche' ? 'noche-clara.jpg' : (timePeriod === 'atardecer' ? 'atardecer-claro.jpg' : 'dia-soleado.jpg'));
+
+  const assetPath = `../assets/${filename}`;
+  if (imageModules[assetPath]) {
+    return imageModules[assetPath];
+  }
+
+  // Fallback defaults
+  const fallbackFilename = timePeriod === 'noche' ? 'noche-clara.jpg' : (timePeriod === 'atardecer' ? 'atardecer-claro.jpg' : 'dia-soleado.jpg');
+  return imageModules[`../assets/${fallbackFilename}`] || '';
 }
 
 export const all_info:any = [

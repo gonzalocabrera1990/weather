@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import weatherSvg from "../assets/weather.svg";
 
 export default function Index() {
   return (
@@ -40,7 +41,7 @@ export default function Index() {
       {/* Columna Derecha con Tarjeta Contenedora */}
       <section className="hero-media">
         <div className="glass-card">
-          <img src={new URL(`../assets/${"weather.svg"}`, import.meta.url).href } alt="Ilustración del clima" className="hero-illustration" />
+          <img src={weatherSvg} alt="Ilustración del clima" className="hero-illustration" />
         </div>
       </section>
     </main>
