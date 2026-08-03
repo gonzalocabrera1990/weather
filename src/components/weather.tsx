@@ -1,15 +1,7 @@
-import { useRef, useEffect } from 'react'
+import { useRef } from 'react'
 import { dias, all_info, translate } from "../shared/libs";
 
 export default function Weather(props: any) {
-
-    useEffect(() => {
-        const element: any = document.querySelector('.container')
-        const urlProcesada = new URL(props.backgroundImg, import.meta.url).href;
-
-        element.style.backgroundImage = `url(${urlProcesada})`;
-        element.style.backgroundColor = `rgba(0, 0, 0, 0.5)`
-    }, [props.backgroundImg])
     const titleRef: any = useRef();
     const scrollStories = (x: any, y: any) => titleRef.current!.scrollBy(x, y)
     const getIconTime = (condition: any, text: string, time: number) => {
@@ -189,7 +181,7 @@ export default function Weather(props: any) {
         )
     })
     return (
-        <div className='container'>
+        <div className='container' style={{ backgroundImage: `url(${props.backgroundImg})`, backgroundColor: 'rgba(0, 0, 0, 0.5)' }}>
             <div className="cursor" onClick={() => props.clean()}>
                 <span className="bi bi-arrow-left-short arrow-back arrow-back-left"></span>
             </div>

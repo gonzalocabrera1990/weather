@@ -3,7 +3,7 @@ import { Countries, getCountryStates } from '../shared/customData';
 
 import { useEffect, useState } from "react";
 import Select from "react-select";
-import { background } from '../shared/libs'
+import { getBackgroundImageUrl } from '../shared/libs'
 import { getWeatherAPI } from '../services/weatherService'
 import { useLocalStorage, SearchForm } from "../hooks/useLocalStorage";
 
@@ -106,14 +106,17 @@ function CityPicker() {
         const sunset = (back.sunset.split(':')[0] * 1) + 12
         const time = info.current.last_updated.split(' ')[1].split(':')[0] * 1
 
+        const conditionText = info.current?.condition?.text || '';
         if (time > (sunrise + 1) && time < sunset) {
-          setBackgroundImg(`../assets/${background['dia'][info.current.condition.text]}`)
+          setBackgroundImg(getBackgroundImageUrl('dia', conditionText))
         } else if (time < sunrise || time > (sunset + 1)) {
-          setBackgroundImg(`../assets/${background['noche'][info.current.condition.text]}`)
+          setBackgroundImg(getBackgroundImageUrl('noche', conditionText))
         } else if (time == sunset || time == (sunset + 1)) {
-          setBackgroundImg(`../assets/${background['atardecer'][info.current.condition.text]}`)
+          setBackgroundImg(getBackgroundImageUrl('atardecer', conditionText))
         } else if (time == sunrise || time == (sunrise + 1)) {
-          setBackgroundImg(`../assets/${background['amanecer'][info.current.condition.text]}`)
+          setBackgroundImg(getBackgroundImageUrl('amanecer', conditionText))
+        } else {
+          setBackgroundImg(getBackgroundImageUrl('dia', conditionText))
         }
       })
       .catch(error => {
